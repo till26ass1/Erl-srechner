@@ -1,0 +1,106 @@
+	<head>
+		<title>Eisverkauf - Gelato...</title>
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script>
+			"use strict";
+			function fErloesrechner() {
+			// Quellcode
+
+			var vProduktionsmenge;
+			var vAusgabe;
+			var vKV;
+			var vKostGesamt;
+			var vKF;
+			var vStueckPreis;
+			var vE, vG;
+			var vBEP;
+			var vGewinnschwelle;
+			var vMenge=0;
+		
+			vProduktionsmenge = parseFloat(document.getElementById("idProduktionsmenge").value);
+			vStueckPreis = parseFloat(document.getElementById("idPreis").value);
+			
+			vKV=parseFloat(document.getElementById("idKV").value);
+			vKF=parseFloat(document.getElementById("idKF").value);
+
+			vAusgabe = "";
+			vAusgabe = vAusgabe + "<table border=1>";
+			vAusgabe = vAusgabe + "<tr><th>Menge</th><th>Kosten K(x) = k<sub>F</sub> + k<sub>v</sub> * x </th><th>Erlöse E (x) = p * × </td><th>Gewinn G(x) = E(x) - K(x)</th><th>Bemerkung</th></tr>";
+
+			// Schhleife mit der Bedingung das die Startmenge kleiner sein muss, als die Produktionsmenge
+		
+			while (vMenge<vProduktionsmenge) {
+			vKostGesamt= vMenge * vKV + vKF;				// Gesamtkosten errechnen sich auch aus der abgesetzten Menge * Variable Kosten + Fixe Kosten	
+			vE= vMenge * vStueckPreis;						// Erlösrechnung ist die verkaufte Menge * Preis pro Stück!
+			vG= vE - vKostGesamt;											// Gewinn ist Erlös - 
+			vKostGesamt= vKF + vKV;							//Gesamtkosten(Variable und Flexible Kosten)
+
+
+			vAusgabe= vAusgabe + "<tr><td>"+ vMenge +"</td><td>"+ vKostGesamt +"</td></tr>"+ vE +"<tr><td>"+ vG +"</td></tr>";
+
+
+			vMenge++;
+			}
+		
+			
+			
+				
+			// Bei Gewinn unter 0, haben wir eine sogenannte Verlustzone, bitte rot markieren...
+				
+				
+			// Bei Gewinn größer 0, haben wir einen Gewinn...
+				
+
+			//Hochzählen in 1000er Schritten, damit die Schleife terminiert...
+					
+
+			//Berechne die Gewinnschwellenmenge in Stück Hinweis: BEP=Fixekosten / (Stückpreis-Variablekosten)
+
+			
+			// Auf- bzw. Abrunden auf Ganze Stückzahlen. Siehe Syntaxhilfe
+
+
+			
+			//Berechne die Gewinnschwelle in Euro - Hinweis Gewinnschwelle = BEP * Stückpreis
+			
+			
+			
+			
+			
+			
+			
+			// Ausgabe der Break-Even-Point Stückmenge aufgerundet!
+			
+			
+			
+			
+			// Ausgabe des Break-Even-Points in Euro, zwei Stellen nach dem Komma. 
+			
+			
+			
+			
+			vAusgabe = vAusgabe + "</table></br>";
+			
+			//Ausgabe der Variable vAusgabe im Div-Element 		
+			document.getElementById("idAusgabe").innerHTML = vAusgabe;
+		
+		}
+
+		</script></head>
+
+
+
+
+	<body>
+
+	
+	
+		<h1>Eisverkauf-Gelato</h1>
+	Kosten-Variabel(k, pro Eiskugel): <input id="idKV" value="0.50" size="6">
+		Kosten-Fix: <input id="idKF" value="500.00" size="6"><br/><br/>
+		Verkaufsmenge(x): <input id="idProduktionsmenge" value="1000" size="6">
+		Stückpreis(p): <input id="idPreis" value="1.50" size="6">
+		<button onclick="fErloesrechner();">Kostentabelle!</button><br><br>
+        <div id="idAusgabe"></div>
+
+
+</body></html>
